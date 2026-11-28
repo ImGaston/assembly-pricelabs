@@ -15,6 +15,12 @@ Format:
 
 ---
 
+## 2026-11-28 — Report Year Comes From Today; Backfill Months From Older Runs
+- Why: On 2026-11-17 template 12127 "Weekly Review RF" was changed in PriceLabs to a rolling window (today → +12 months, e.g. 2026-11-28 → 2027-11-27). `getClientReport` took `year` from the first row and layouts index months by month number, so dashboards showed "2027", mixed Jan–Oct 2027 OTB into "this year", lost Jan–Oct 2026 actuals and showed only the days left of the current month.
+- Decision: `lib/reports.js` owns the shape — `year` = current calendar year; keep only that year's **full** months (a run whose first period repeats 12 months later is rolling, so its first month is partial and dropped); backfill each missing month from the **newest completed run that has it as a full month**. Layouts stay unchanged and keep getting Jan–Dec.
+- Trade-off: while the template is rolling, the current month comes from the last calendar-shaped run (stale since 2026-11-17) — closer to truth than the partial slice but not live. The real fix is the template window starting Jan 1 of the current year; the code works with either shape.
+- Follow-up: rolling runs also drop their partial 13th month; next-year full months are exposed as `listing.nextMonths`, and the Performance Report's monthly table gets a CSS-only year switch (radio + labels, works with JS off, same 12-row height) shown only when next-year data exists.
+
 ## 2026-11-06 — No-data clients get a 200 setup page, not a 500
 - Decision: Every model (standard, performance-report, pricelabs-report, empty mock) renders a branded "we're setting up your properties" page with 200 + `no-store` when there is no data.
 - Why: The Assembly Custom App (via the Hub redirect) shows the dashboard to every client from day one, including brand-new ones with no listings.

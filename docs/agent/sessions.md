@@ -13,6 +13,12 @@ How to maintain:
 
 ---
 
+## 2026-11-28 — Performance Report showed "2027"
+- Cause: PriceLabs template 12127 switched to a rolling today → +12 window on 2026-11-17 (no code change in the Hub).
+- `lib/reports.js`: paged metric reads, year from today, current-year full months only, backfill from older runs (decisions 2026-11-28). Checked with real data on two clients (49 and 70 listings) and the demo.
+- Monthly table: CSS-only 2026 | 2027 switch (`renderMonthlyTables`), shown only when the run reaches next year. Checked on Tayce's dashboard (switch, keyboard focus) and the demo (no switch).
+- Next: set the template window back to start Jan 1 of the current year in PriceLabs.
+
 ## 2026-08-06 — Recent Reservations section (pricing tab)
 
 - **New section after Portfolio Overview**: last 6 confirmed bookings (listing,
