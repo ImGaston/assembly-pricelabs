@@ -99,3 +99,7 @@ The Hub now serves one Assembly Custom App (`/portal/dashboard`) that redirects 
 
 ## 2026-12-05 — MPI in the standard pricing report
 Client ask (Lisa Roche, Dec 3): show MPI next to occupancy. Standard report layout: portfolio table gained **MPI (4mo)** (avg occupancy ÷ avg market occupancy over the same 4 forward months as `Occ (4mo)`, ratio, `indexColor`), and the per-listing Market Position "Position detail" table gained a monthly **MPI** column (`market_penetration_index_pct` / 100, falls back to occ ÷ market occ) with a one-line explainer. Helpers `formatMpi`, `mpiFromOcc`, `MPI_HELP` in `lib/render.js`. Verified on the demo (dev server, both views render, no console errors). Note: a 4-month MPI can read ~1.00 when one strong month is offset by empty far-out months; the monthly table shows the split.
+
+## 2026-12-05 — "next 4 months" window runs into next year
+
+- After #5 went live, Lisa Roche's MPI (4mo) read 2.29: in December the forward window held only December, because `listing.months` is the calendar year. `forwardMonths` (lib/render.js) now appends `listing.nextMonths` (next-year OTB rows that `getClientReport` already loads), so Sep–Dec still look 4 months ahead. Affects the "Occupancy (next 4 mo)" KPI, the Occ (4mo) / vs Market / MPI (4mo) columns. No next-year rows → old behavior.
