@@ -39,3 +39,5 @@ Rankbreeze export) refreshes at most daily, so these TTLs are generous.
 - Index any new column used in a `where`/join on large tables (e.g. `idx_listings_airbnb_id`, `idx_seo_raw_airbnb`).
 - Preserve the CDN cache headers; only use `no-store` for empty/error responses.
 - If a future feature needs cross-instance cache consistency, revisit — current caches are per-instance and intentionally simple for the MVP.
+
+The pricing report backfills missing listing/month pairs from up to 60 completed runs, newest first. It requests only listings that still have gaps and stops when all are covered.
