@@ -103,3 +103,6 @@ Client ask (Lisa Roche, Dec 3): show MPI next to occupancy. Standard report layo
 ## 2026-12-05 — "next 4 months" window runs into next year
 
 - After #5 went live, Lisa Roche's MPI (4mo) read 2.29: in December the forward window held only December, because `listing.months` is the calendar year. `forwardMonths` (lib/render.js) now appends `listing.nextMonths` (next-year OTB rows that `getClientReport` already loads), so Sep–Dec still look 4 months ahead. Affects the "Occupancy (next 4 mo)" KPI, the Occ (4mo) / vs Market / MPI (4mo) columns. No next-year rows → old behavior.
+
+### 2026-12-10 — Report coverage
+The dashboard shows listing-month coverage after historical backfill. Incomplete months identify how many listings contributed.
