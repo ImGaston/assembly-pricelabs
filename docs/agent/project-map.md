@@ -121,4 +121,4 @@ Join chain (SEO): CSV `Airbnb ID` = `listings.airbnb_id` (from `airbnb_link`) �
 
 ## SEO data shape (from `getClientSeo` / mock)
 
-Per listing: `funnel` (6 stages `{my, similar, ratio}`), `health {above,total}`, `rank {pods[], avg, marketAvg}`, `board` (prev/current/next month per metric), `trend` (12-month my-vs-market). Layout by count: **1** → funnel · **2–7** → cards · **8+** → matrix (`SEO_LAYOUT` in `render.js`). Visual source of truth: [`docs/seo-drafts/`](../seo-drafts/).
+Per listing: `period` (anchor `MM-YYYY`) + `periodLabel` (window, e.g. "Dec 2026 – Mar 2027"), `funnel` (6 stages `{my, similar, ratio}`, aggregated over the window — see decisions 2026-12-31), `health {above,total}`, `rank {pods[], avg, marketAvg}`, `board` (raw monthly prev/anchor/next per metric), `trend` (every month in the batch, my-vs-market). Client level: `period`/`periodLabel` of the newest batch. `buildClientSeo(rows)` is the pure shaping step behind `getClientSeo`. Layout by count: **1** → funnel · **2–7** → cards · **8+** → matrix (`SEO_LAYOUT` in `render.js`). Visual source of truth: [`docs/seo-drafts/`](../seo-drafts/).

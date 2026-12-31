@@ -56,8 +56,14 @@ Format:
 
 - **Decision:** Add a second dashboard tab (`?tab=seo`) showing each listing's Airbnb search funnel (visibility → interest → conversion) vs. similar listings, from a manually-loaded Rankbreeze CSV. Same URL/auth as pricing.
 - **Why:** Give owners a view of *how guests find and book*, alongside revenue/occupancy.
-- **Details:** Data lives in `seo_metrics_raw` (+ `seo_metrics` view). Join to listings via a generated `listings.airbnb_id` parsed from `airbnb_link`. Layout by matched-listing count: 1 → funnel, 2–7 → cards, 8+ → matrix (`SEO_LAYOUT`). Funnel period = **last complete month**. Portfolio drafts in `docs/seo-drafts/` are the visual source of truth.
+- **Details:** Data lives in `seo_metrics_raw` (+ `seo_metrics` view). Join to listings via a generated `listings.airbnb_id` parsed from `airbnb_link`. Layout by matched-listing count: 1 → funnel, 2–7 → cards, 8+ → matrix (`SEO_LAYOUT`). Funnel period: see 2026-12-31 (replaced "last complete month"). Portfolio drafts in `docs/seo-drafts/` are the visual source of truth.
 - **Trade-off:** Manual CSV import for the MVP (no scheduled ingestion); ~27/218 listings don't match and are skipped; rank shown as a single by-guest-count snapshot, not a time series.
+
+## 2026-12-31 — SEO funnel period = download month + 3 (match Rankbreeze)
+
+- **Decision:** The Booking Funnel no longer uses the last complete month. Per listing, the **anchor month** is the month of its chosen batch's `download_date` (read from the text, never today, so no timezone shift; unparsable → current month). The funnel window is the anchor + the next 3 months (`FUNNEL_FORWARD_MONTHS` in `lib/seo.js`), crossing the year. Both sides aggregate the same way: impressions, views, wishlists = **sum**; CTR, booking rate, overall conversion = **simple mean of the non-zero months** (all null → null, all 0 → 0). Ratio and health come from the aggregated values; rank is unchanged. Each listing carries `period` (anchor) + `periodLabel` ("Dec 2026 – Mar 2027"); the client-level pair comes from the most recent batch. The Metrics Board stays monthly (prev / anchor / next, "Now" = anchor); the trend splits actuals vs pace at the listing's anchor.
+- **Why:** Rankbreeze shows the download month and the following months. With the Dec 29, 2026 export, the old rule showed November only (0 impressions) while Rankbreeze showed 23,013. The new rule reproduces Rankbreeze exactly for listing 1705888034357620489 (all six stages, health 4/6).
+- **Limit:** Deduced from one listing, not from Rankbreeze docs. In that export Apr–Jun were 0, so "anchor + 3" vs "all future months with data" can't be told apart. Keep the length in the constant; don't tweak the rule per case without a new Rankbreeze comparison.
 
 ## 2026-07-02 — Enable RLS on `seo_metrics_raw`
 
