@@ -13,6 +13,12 @@ How to maintain:
 
 ---
 
+
+## 2026-12-31 — SEO funnel period matches Rankbreeze
+
+- Funnel window = download month of each listing's batch + 3 months; counts summed, rates averaged over non-zero months (decisions 2026-12-31). `lib/seo.js` (new pure `buildClientSeo`), `lib/render.js` (per-listing period in title/trend/cards/matrix, totals-vs-averages note), `lib/mock-data.js` (same rule, covers cross-year months from a separate seed).
+- Verified against real Hub data with the service-role key: SoundHaus listing matches Rankbreeze exactly (23,013 / 2,733 impressions … health 4/6); mixed-batch clients (cards + matrix show "Period: Oct 2026 – Jan 2027" on older rows), rank-only client, all-0 → 0, all-null → null, Oct/Nov/Dec anchors cross the year, unparsable date → current month. Demo SEO views render; Performance Report demo HTML unchanged; `npm run build` passes.
+
 ## 2026-11-28 — Performance Report showed "2027"
 - Cause: PriceLabs template 12127 switched to a rolling today → +12 window on 2026-11-17 (no code change in the Hub).
 - `lib/reports.js`: paged metric reads, year from today, current-year full months only, backfill from older runs (decisions 2026-11-28). Checked with real data on two clients (49 and 70 listings) and the demo.
